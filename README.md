@@ -1,56 +1,27 @@
-# Spanish electricity maps by province
+# Substack energy analysis
 
-Generate reproducible, publication-ready maps for any Spanish province using Python and Plotly Graph Objects.
+Code, data methodology and reproducible visualisations accompanying a series of Substack articles on electricity markets and the energy transition.
 
-The tool creates:
+Each article is kept in a self-contained project folder with its own instructions, dependencies and methodological notes. The analyses use public data sources and favour reproducible Python workflows built with Plotly Graph Objects.
 
-- a map of Red Electrica transmission nodes at 220 and 400 kV;
-- a map of wind and solar PV installations from the ESIOS public layer;
-- CSV exports containing the plotted points and a renewable-installation summary.
+## Projects
 
-## Quick start
+| Date | Analysis | Contents |
+| --- | --- | --- |
+| 2026-08 | [Galicia vs Catalonia: electricity market and grid](202608_galicia_vs_catalonia_electricity/) | Provincial transmission-node maps, wind and solar installation maps, source methodology and reusable Python code |
 
-Python 3.11 or newer is recommended.
+## Repository structure
 
-```bash
-python -m venv .venv
-python -m pip install -r requirements.txt
+```text
+substack-energy-analysis/
+├── README.md
+└── YYYYMM_project_name/
+    ├── README.md
+    ├── requirements.txt
+    ├── source code
+    └── sources_and_methodology.md
 ```
 
-Generate charts for one or more provinces:
+Data cut-off dates and interpretation limits are documented separately inside each project. A public map layer or API should not automatically be interpreted as an administrative registry, live connection capacity or operational status.
 
-```bash
-python generate_province_charts.py --province Lugo --province Lleida
-```
-
-Highlight exact REE node names:
-
-```bash
-python generate_province_charts.py \
-  --province Lleida \
-  --highlight "ALBATARREC 220" \
-  --highlight "MANGRANERS 220"
-```
-
-If Kaleido cannot find a compatible Chrome installation, generate only the interactive HTML files:
-
-```bash
-python generate_province_charts.py --province Tarragona --html-only
-```
-
-By default, results are written to `provincial_outputs/`, with one folder per province.
-
-## Data sources
-
-- **Transmission nodes:** Red Electrica public `getnodes` endpoints for 220 and 400 kV.
-- **Wind and solar PV installations:** ESIOS public FeatureServer layer, dated May 2025.
-- **Provincial boundaries:** Nominatim / OpenStreetMap.
-
-Full URLs and methodological details are documented in [`sources_and_methodology.md`](sources_and_methodology.md).
-
-## Interpretation notes
-
-The program caches provincial boundaries to avoid repeated Nominatim requests. REE nodes are assigned to provinces by spatially clipping their coordinates. Renewable installations use the province field published by ESIOS.
-
-Node presence is not the same as available connection capacity. The ESIOS installation layer is a cartographic snapshot dated May 2025 and does not replace a current administrative registry. Node highlights are manual because REE's Top 30 classification is not included in the `getnodes` endpoints.
 
